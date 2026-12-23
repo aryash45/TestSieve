@@ -2,6 +2,7 @@
 name: testsieve
 description: "Independently audits AI-generated or changed test suites for incremental behavioral protection, test inflation, semantic redundancy, weak assertions, and missing edge cases. Use when asked to review, audit, sieve, or compare tests—especially after AI-assisted test generation—or when evaluating whether new tests add real defect-detection value against a baseline. Do not use for writing new tests from scratch, fixing failing tests, or general production code review."
 compatibility: "Framework-agnostic. Uses only existing repository tools and read-only inspection; requires no new dependencies or helper scripts."
+license: MIT
 metadata:
   version: "0.1.0"
 ---
