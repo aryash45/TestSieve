@@ -6,6 +6,87 @@ TestSieve evaluates and improves **test quality, not test quantity**. Its centra
 
 > For every new, audited, or changed test, what concrete, realistic production defect or contract violation does it catch that no other surviving test would already catch?
 
+## Installation
+
+TestSieve is packaged as a single root-level `SKILL.md`, matching the root-directory discovery convention of the [Vercel Labs Skills CLI (`vercel-labs/skills`)](https://github.com/vercel-labs/skills).
+
+### Preview Available Skills
+
+```bash
+npx skills add aryash45/TestSieve --list
+```
+
+### Project-Level Install (Default)
+
+Installs into the current project's agent skills directory:
+
+```bash
+npx skills add aryash45/TestSieve --skill testsieve
+```
+
+### Global Install
+
+Installs at user level instead of inside the current repository:
+
+```bash
+npx skills add aryash45/TestSieve --skill testsieve --global
+# short flag: -g
+```
+
+### Select a Specific Coding Agent
+
+Pass `--agent <name>` (short flag: `-a <name>`) when targeting a specific agent supported by `npx skills` (for example `claude-code`, `cursor`, `codex`, or `gemini-cli`):
+
+```bash
+npx skills add aryash45/TestSieve --skill testsieve --agent claude-code
+npx skills add aryash45/TestSieve --skill testsieve -a cursor
+```
+
+Run `npx skills add aryash45/TestSieve --skill testsieve` without `--agent` to use the CLI's interactive agent selector.
+
+> **Compatibility note:** Flag support above is verified against the `vercel-labs/skills` CLI documentation. TestSieve has **not** yet been end-to-end tested across multiple coding agents.
+
+### Verify Installation
+
+```bash
+npx skills list
+npx skills ls -g
+npx skills list -a claude-code
+```
+
+Confirm that `testsieve` appears in the output and that `SKILL.md` was installed into the target skills directory.
+
+### Manual Installation
+
+If you prefer not to use `npx skills`, clone or download this repository and copy `SKILL.md` into a directory named `testsieve` under your agent's skills location:
+
+| Scope | Common Location |
+| --- | --- |
+| Project-level (shared Agents convention) | `.agents/skills/testsieve/` |
+| Global (shared Agents convention) | `~/.agents/skills/testsieve/` |
+| Project-level (Claude Code) | `.claude/skills/testsieve/` |
+| Global (Claude Code) | `~/.claude/skills/testsieve/` |
+
+Verify the installed layout looks like:
+
+```text
+testsieve/
+└── SKILL.md
+```
+
+Check your agent's documentation for its exact skills directory path if it differs from the paths above.
+
+### Explicit Invocation
+
+Invocation syntax varies by coding agent. In agents that expose installed skills by name or slash command, invoke `testsieve` explicitly (for example, `/testsieve` where supported) or name it directly in your prompt:
+
+- **Audit (default, read-only):**
+  > Use TestSieve to audit the tests added in this branch against `main`. Check incremental behavioral protection, semantic redundancy, weak assertions, and missing edge cases. Do not modify any files.
+- **Remediate (plan-first, test-only):**
+  > Use TestSieve in Remediate mode for `TS-001` and `TS-003`. Show the full plan and diff first and wait for my approval before editing.
+- **Verify:**
+  > Use TestSieve in Verify mode to re-check `TS-001` and `TS-003` against the pre-change baseline.
+
 ## Operating Modes
 
 | Mode | Purpose | File Writes |
@@ -27,43 +108,23 @@ TestSieve evaluates and improves **test quality, not test quantity**. Its centra
 - **No fabricated telemetry:** Reports coverage, mutation scores, execution results, and baselines only from actual tool output (or explicitly labeled user-supplied reports). Otherwise marks them `Not measured`, `Not executed`, or `Unavailable`.
 - **No size bias:** Never assumes a large test suite is bad.
 
-## What It Audits
-
-- **Test inflation:** Trivial/ceremonial tests, duplicate equivalence classes, coverage-padding structure.
-- **Semantic redundancy:** Requires a bidirectional separating-fault check before flagging redundancy—failing together on one fault hypothesis is not enough.
-- **Weak & illusory assertions:** Missing, overly broad, tautological, over-mocked, or unfocused snapshot assertions.
-- **Missing edge cases & unprotected contracts:** Plausible boundary values, error/failure paths, state transitions, and uncovered requirements/acceptance criteria.
-- **Requirement drift & exposed production bugs:** Tests contradicting stated requirements, and production bugs uncovered during auditing/remediation.
-- **Before / after comparison:** Net incremental protection gained and protection regressions against a baseline when available.
-- **Mutation analysis *(when existing tooling is available)*:** Distinguishes killed, surviving, and equivalent mutants with baseline comparison.
-
 ## Confidence Tiers & Verification Statuses
 
-**Audit confidence tiers:** `Verified` · `Strongly Supported` · `Suspected`
-
-**Verify statuses** *(each requires stated evidence; passing tests alone never prove resolution; unrunnable tests mean `Unverified`)*:
-
-`Resolved` · `Partially resolved` · `Unresolved` · `Unverified` · `Withdrawn`
+- **Audit confidence tiers:** `Verified` · `Strongly Supported` · `Suspected`
+- **Verify statuses** *(each requires stated evidence; passing tests alone never prove resolution; unrunnable tests mean `Unverified`)*: `Resolved` · `Partially resolved` · `Unresolved` · `Unverified` · `Withdrawn`
 
 ## Repository Structure
 
-- [`SKILL.md`](SKILL.md) — The TestSieve v0.2.0 Agent Skill definition (Agent Skills specification format).
-- [`Readme.md`](Readme.md) — This overview.
-- [`license`](license) — MIT License.
+```text
+TestSieve/
+├── SKILL.md     # Self-contained skill definition (v0.2.0)
+├── Readme.md    # Installation and usage guide
+└── license      # MIT License
+```
 
-## Usage
+## Validation Status
 
-Place or install this directory as a skill in an Agent Skills-compatible environment (which reads `SKILL.md`).
-
-Example prompt:
-
-> Audit the tests added in this branch against `main` using TestSieve. Check incremental behavioral protection, semantic redundancy, weak assertions, and missing edge cases. Do not modify any files.
-
-To remediate, select specific `TS-NNN` findings from the audit report, review the proposed plan and diff, and explicitly approve it before any test-only edits are applied.
-
-## Status
-
-Draft v0.2.0 — not yet validated against live test scenarios (falsely redundant test, real production bug, unrunnable suite, dirty working tree, and unapproved `"just fix it"`).
+Draft **v0.2.0** — not yet validated across multiple coding-agent environments and not claimed production-ready.
 
 ## License
 

@@ -1,6 +1,19 @@
 ---
 name: testsieve
-description: "Independently audits and selectively remediates AI-generated or changed test suites for incremental behavioral protection, test inflation, semantic redundancy, weak assertions, and missing edge cases, with explicit plan-approval gates and post-change verification. Defaults to read-only Audit mode; also supports Remediate (test-only edits after diff approval) and Verify (baseline comparison and fault-hypothesis re-check). Use when auditing, sieving, comparing, or remediating test-quality findings. Do not use for writing new tests from scratch, fixing production bugs, debugging unrelated failing tests, or general production code review."
+description: >-
+  Use when a developer asks to check, review, audit, inspect,
+  evaluate, or improve the quality of existing tests or a test
+  suite—including AI-generated tests or tests added in a PR.
+  Triggers for requests like "check my tests", "review my test
+  suite", "are these tests good?", "find redundant tests", "do
+  these new tests add value?", or "verify my test fixes".
+  Evaluates incremental behavioral protection, semantic
+  redundancy, weak assertions, test inflation, and missing edge
+  cases. Defaults to read-only Audit mode; supports test-only
+  remediation after explicit diff approval and post-change
+  verification. Do not use for writing new tests from scratch,
+  debugging failing tests, fixing production bugs, setting up
+  test frameworks/CI, or general production code review.
 compatibility: "Framework-agnostic. Uses only existing repository tools and inspection; requires no CLI, backend, custom test engine, helper scripts, or new dependencies. Audit mode is read-only; Remediate mode edits test files only after explicit approval of a proposed diff."
 license: MIT
 metadata:
